@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the site's 1200x630 social card.
 
-The logo is square (3200x3200), and every social platform crops a square into a
+The logo is square (1024x1024), and every social platform crops a square into a
 1.91:1 slot badly — so the card themeConfig.image points at is drawn here
 instead. Regenerate after a rebrand, or after changing the tagline:
 
@@ -76,10 +76,8 @@ def card(slug, title, eyebrow, logo):
     img.paste(Image.new("RGB", (W, H), VIOLET), (0, 0), glow())
     draw = ImageDraw.Draw(img)
 
-    if logo:
-        mark = logo.resize((64, 64), Image.LANCZOS)
-        img.paste(mark, (80, 72), mark if mark.mode == "RGBA" else None)
-    draw.text((160, 88), "Finalist", font=font("bold", 34), fill=FG)
+    mark = logo.resize((round(logo.width * 48 / logo.height), 48), Image.LANCZOS)
+    img.paste(mark, (80, 76), mark)
 
     if eyebrow:
         draw.text((80, 196), eyebrow.upper(), font=font("bold", 22), fill=VIOLET)
@@ -107,10 +105,7 @@ def card(slug, title, eyebrow, logo):
 
 
 def main():
-    try:
-        logo = Image.open(os.path.join(ROOT, "static", "img", "finalist.png")).convert("RGBA")
-    except OSError:
-        logo = None
+    logo = Image.open(os.path.join(ROOT, "static", "img", "lockup-on-dark.png")).convert("RGBA")
 
     print(card("default", "Run scrims and tournaments your community actually shows up for",
                "Docs · Guides", logo))

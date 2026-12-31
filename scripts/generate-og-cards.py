@@ -8,7 +8,8 @@ instead. Regenerate after a rebrand, or after changing the tagline:
     python3 scripts/generate-og-cards.py
 
 Needs Pillow and any sans font (falls back through the list in FONT_CANDIDATES).
-Output is static/img/og/default.png.
+Output is static/img/og/default.png, which the Discord bot also shows as its
+banner (BRAND_BANNER_URL), so keep it about the product, not one page.
 
 This used to draw a card per blog post as well. The blog moved to
 finalist.live/blog, where the cards are generated at request time by
@@ -23,11 +24,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "static", "img", "og")
 
 W, H = 1200, 630
-# Straight from src/css/custom.css, converted out of oklch.
-BG = (24, 23, 29)
-FG = (245, 244, 248)
-MUTED = (150, 146, 163)
-VIOLET = (167, 139, 250)
+# The website's dark theme (matchday tokens in the frontend repo).
+BG = (13, 13, 15)
+FG = (243, 242, 238)
+MUTED = (173, 171, 164)
+LIME = (198, 255, 77)
 
 FONT_CANDIDATES = {
     "bold": [
@@ -65,22 +66,22 @@ def wrap(draw, text, fnt, max_width):
 
 
 def glow():
-    """A soft violet bloom in the top-right, drawn small and scaled up."""
+    """A soft lime bloom in the top-right, drawn small and scaled up."""
     small = Image.new("L", (60, 32), 0)
-    ImageDraw.Draw(small).ellipse((44, -18, 78, 16), fill=95)
+    ImageDraw.Draw(small).ellipse((44, -18, 78, 16), fill=45)
     return small.resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(80))
 
 
 def card(slug, title, eyebrow, logo):
     img = Image.new("RGB", (W, H), BG)
-    img.paste(Image.new("RGB", (W, H), VIOLET), (0, 0), glow())
+    img.paste(Image.new("RGB", (W, H), LIME), (0, 0), glow())
     draw = ImageDraw.Draw(img)
 
     mark = logo.resize((round(logo.width * 48 / logo.height), 48), Image.LANCZOS)
     img.paste(mark, (80, 76), mark)
 
     if eyebrow:
-        draw.text((80, 196), eyebrow.upper(), font=font("bold", 22), fill=VIOLET)
+        draw.text((80, 196), eyebrow.upper(), font=font("bold", 22), fill=LIME)
 
     # The title block grows upward from a fixed baseline, so one-line and
     # three-line cards sit on the same line above the URL.
@@ -95,8 +96,8 @@ def card(slug, title, eyebrow, logo):
         draw.text((80, y), line, font=fnt, fill=FG)
         y += step
 
-    draw.text((80, 526), "docs.finalist.live/blog", font=font("regular", 26), fill=MUTED)
-    draw.rectangle((0, H - 8, W, H), fill=VIOLET)
+    draw.text((80, 526), "finalist.live", font=font("regular", 26), fill=MUTED)
+    draw.rectangle((0, H - 8, W, H), fill=LIME)
 
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, f"{slug}.png")
@@ -108,7 +109,7 @@ def main():
     logo = Image.open(os.path.join(ROOT, "static", "img", "lockup-on-dark.png")).convert("RGBA")
 
     print(card("default", "Run scrims and tournaments your community actually shows up for",
-               "Docs · Guides", logo))
+               "Scrims · Tournaments · Points tables", logo))
 
 
 if __name__ == "__main__":

@@ -48,13 +48,13 @@ and autocompletes, so you rarely type it.
 | `/event list` | `type` (optional: scrims or tournaments) | Active events, grouped into Live, Open for registration, and Upcoming. |
 | `/event registered` | `type` (optional) | The events you are in, soonest first. |
 | `/event view` | `event` (required) | Status, start time, registration window and the slot list. |
-| `/event register` | `event` (required) | Enters your team. Only the captain can. |
+| `/event register` | `event`, `invite` | Enters your team. Only the captain can. For a private event, paste its invite link into `invite`. |
 | `/event unregister` | `event` (required) | Withdraws your entry, after a confirmation that says what it costs. |
 | `/event waitlist` | `event` (required) | The queue behind a full event, in order. |
 | `/event results` | `event` (required) | Results, or the current standings with the qualification cut marked. |
 | `/event matches` | `event` (required) | Your fixtures in a tournament, with the match ids `/event room` takes. |
 | `/event checkin` | `event` (required) | Checks your team in for its next match. Miss the window and the slot is forfeited to the waitlist. |
-| `/event room` | `match` (required) | Your lobby's room ID and password. Always private. |
+| `/event room` | `match` (required) | Your scrim's or match's room ID and password. Always private. |
 | `/event lineup` | `event` (required) | Your lineup and in-game names for a scrim. |
 
 ![/event list when the organization has nothing running](./assets/scrim-list-command.png)

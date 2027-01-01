@@ -26,10 +26,9 @@ Two ways, and they add the same bot:
 Pick your server, keep the permissions it asks for, and confirm. You need **Manage Server**
 on that server — that part is Discord's rule, not ours.
 
-The bot asks for very little: view channels, send messages, embed links and read message
-history. Everything that changes your server — handing out roles, locking channels, wearing
-a nickname — is granted later, per server, and only if you turn that feature on. See
-[Bot permissions](#bot-permissions).
+The bot asks for everything its features use, up front, so nothing fails later for want of
+a permission. It never asks for Administrator. You can untick any of them on Discord's
+screen; see [Bot permissions](#bot-permissions) for what each one is for.
 
 ## Connect the server to an organization
 
@@ -66,18 +65,29 @@ they are about *this server's* organization.
 
 ## Bot permissions {#bot-permissions}
 
-Three features change your server, and each needs a permission the install deliberately
-does not ask for:
+These features change your server, and each needs its own permission:
 
 | Feature | Needs | Without it |
 |---------|-------|------------|
 | Participant roles, and locking a channel when registration closes | Manage Roles | Roles aren't handed out or taken back, and channels don't lock or unlock. |
 | Pinging a bound role on announcements | Mention @everyone | Announcements still post, but a role that isn't set mentionable won't notify. |
 | The bot's nickname in your server | Change Nickname | The nickname isn't applied. |
+| Setting up channels, and a voice channel per team | Manage Channels | You make the channels yourself and pick them in the dashboard. |
+| Events on your server's calendar | Create Events | Events don't show on the calendar. |
+| Joining your server in one tap | Create Invite | Players join with a normal invite link. |
 
 These fail quietly on purpose — a missing permission must never break a scrim mid-event —
 so the dashboard is where you find out. **Settings → Discord** lists each feature, what it
-needs, and a **Grant permissions** button that re-authorizes just that server.
+needs, and a button that grants the rest for just that server. A server connected before
+January 2027 needs it pressed once.
+
+Two things no permission on the install screen can fix:
+
+- **Role order.** The bot can only hand out roles below its own. In **Server Settings →
+  Roles**, keep the Finalist role above the participant role.
+- **Private channels.** Discord hides a private channel from any bot that isn't in it, so it
+  won't be in the dashboard's list. Open the channel's (or its category's) **Permissions**,
+  add the Finalist role, and allow View Channel, Send Messages and Embed Links.
 
 ## Choose where announcements are posted
 
